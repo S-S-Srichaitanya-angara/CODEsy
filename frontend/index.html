@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Favicon: SVG format scales cleanly at all resolutions without pixelation -->
+    <link rel="icon" type="image/svg+xml" href="/codev.svg" />
+
+    <!-- Viewport: disables mobile browser auto-zoom and sets a 1:1 pixel ratio -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Theme color: tints the browser chrome (address bar, tab strip) on
+         supported mobile browsers and PWA installs to match the app background -->
+    <meta name="theme-color" content="#111827" />
+
+    <!-- Inter from Google Fonts: loaded with only the weights used by the UI
+         (400 regular, 500 medium, 600 semi-bold). display=swap shows system
+         fallback text immediately while the font file downloads, preventing
+         an invisible-text flash -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Python Code Visualizer</title>
+
+    <style>
+      body {
+        margin: 0; /* Remove default 8px browser margin so the app fills the full viewport */
+        background-color: #111827; /* Match the app's root background to prevent a white flash before React mounts and applies its own styles */
+        font-family: 'Inter', sans-serif; /* Apply Inter globally so text is styled even before component CSS loads */
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Mount point for the React app; Vite's module script below renders into this div -->
+    <div id="root"></div>
+
+    <!-- React entry point loaded as an ES module so the browser handles
+         import/export natively. Vite resolves and bundles all imported
+         modules during dev (HMR) and at build time (tree-shaken bundle) -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

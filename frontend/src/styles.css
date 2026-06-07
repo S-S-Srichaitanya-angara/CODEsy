@@ -1,0 +1,278 @@
+/* =============================================
+   ROOT & GRID SYSTEM
+   ============================================= */
+
+/* Design token CSS variables — change a value here to update the entire UI */
+:root {
+  --bg: #0a0a0f;
+  --panel: #14141f;
+  --border: #2a2a3a;
+  --text: #f1f5f9;
+  --accent: #00f5d4;   /* Neon cyan */
+  --error: #ff006e;
+}
+
+/* Box-sizing reset so padding and border are included in element dimensions */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Lock the viewport to exactly the screen size — no scrollbars on the root */
+html, body, #root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* 10-column grid: header gets auto height to fit content, the remaining
+   6 equal rows divide whatever space is left for the panel layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: auto repeat(6, 1fr);
+  gap: 12px;
+  height: 100vh;
+  padding: 12px;
+}
+
+/* ── Column / row span utilities ──────────────────────────────────────────── */
+/* Applied directly to child elements to control how many tracks they occupy */
+.col-span-10 { grid-column: span 10; }  /* Full-width — used by the header */
+.col-span-4  { grid-column: span 4; }   /* 40% width — editor and larger panels */
+.col-span-3  { grid-column: span 3; }   /* 30% width — side panels */
+.row-span-3  { grid-row: span 3; }      /* Half height — tall panels */
+.row-span-2  { grid-row: span 2; }      /* One-third height — medium panels */
+
+
+/* =============================================
+   PANEL STYLING
+   ============================================= */
+
+/* Base card style shared by every panel in the grid */
+.panel {
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Clips inner content — prevents panels expanding outside their grid cell */
+}
+
+/* Subtle accent border on hover to indicate interactivity */
+.panel:hover {
+  border-color: var(--accent);
+}
+
+/* Small all-caps label at the top of each panel (e.g. "OUTPUT", "MEMORY") */
+.panel-header {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  letter-spacing: 1px; /* Wide tracking reinforces the label / metadata look */
+}
+
+/* Wraps the Monaco editor instance; flex-grow lets it fill remaining panel height */
+.editor-wrapper {
+  flex-grow: 1;
+  overflow: auto;
+}
+
+/* Horizontal row of playback controls (Run, Step, Slider, etc.) */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+
+/* =============================================
+   BUTTONS & INTERACTIVE
+   ============================================= */
+
+button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Brighten and lift the button on hover; :not(:disabled) prevents the effect
+   from firing on buttons that are greyed out */
+button:hover:not(:disabled) {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+
+/* Greyed-out state for buttons that require code to be run first */
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Thin, subtle scrollbar that doesn't compete with panel content */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+
+/* ── Editor panel overrides ───────────────────────────────────────────────── */
+
+/* Force the 3-row tall editor panel to fill its allocated grid space exactly */
+.panel.col-span-10.row-span-3 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.editor-wrapper {
+  flex: 1;          /* Grow to fill all remaining height inside the panel */
+  width: 100%;
+  position: relative; /* Anchors Monaco's absolute internal layout */
+  min-height: 0;      /* Required in flex containers — without this the wrapper
+                         ignores overflow and expands the panel beyond the grid row */
+}
+
+/* Monaco renders into a div it owns; force it to respect the wrapper dimensions */
+.editor-wrapper > div {
+  height: 100% !important;
+}
+
+
+/* ── Step tracer line decorations ────────────────────────────────────────── */
+
+/* Tinted row background for the currently executing line */
+.current-line-highlight {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+  border-left: 3px solid #3b82f6;
+}
+
+/* Small filled circle rendered in the gutter next to the active line */
+.current-line-glyph {
+  background: #3b82f6;
+  border-radius: 50%;
+  width: 8px !important;
+  height: 8px !important;
+  margin-top: 6px;
+  margin-left: 4px;
+}
+
+/* Solid blue strip in the line-number margin for the active line */
+.current-line-margin {
+  background-color: #3b82f6;
+  width: 5px !important;
+}
+
+
+/* =============================================
+   HEADER
+   ============================================= */
+
+/* Spans all 10 columns; space-between pushes the logo/title left and name right */
+.header {
+  grid-column: span 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Gradient square icon badge that holds the "C" or logo mark */
+.header-logo {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  font-family: monospace;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.3px;
+}
+
+/* Dimmed subtitle beneath the main title (e.g. "Step 3 of 12") */
+.header-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Monospace name/tag shown on the right side of the header */
+.header-name {
+  font-size: 20px;
+  color: #64748b;
+  font-family: monospace;
+}
+
+
+/* =============================================
+   RANGE SLIDER THUMB
+   ============================================= */
+
+/* Custom thumb for the step-scrubber slider — WebKit (Chrome, Safari, Edge) */
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; /* Remove the default OS thumb so custom styles apply */
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: 2px solid #0c1525; /* Dark ring separates the thumb from the track */
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5); /* Soft glow to match accent color */
+  cursor: pointer;
+  transition: transform 0.15s;
+  position: relative;
+  z-index: 3; /* Sit above the custom track fill pseudo-element */
+}
+
+/* Scale up the thumb slightly on hover for a tactile feel */
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* Firefox equivalent of the WebKit thumb styles above */
+input[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: 2px solid #0c1525;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+  cursor: pointer;
+}
+
+/* Hide the default WebKit track so a custom track can be layered in via JS or
+   additional pseudo-elements if needed */
+input[type=range]::-webkit-slider-runnable-track {
+  background: transparent;
+}
