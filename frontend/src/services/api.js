@@ -1,5 +1,8 @@
-// Base URL for the remote code execution API server
-const API_URL = "https://solid-doodle-x59x64wq9vw6hpv6v-8000.app.github.dev"; // << Change this to Base URL of your codespace(https://<codespace-name>-8000.app.github.dev)
+// Base URL for the remote code execution API server.
+// Set VITE_API_URL in a .env file (local/Codespaces) or in your host's
+// environment variables (e.g. Vercel Project Settings -> Environment Variables)
+// to point at your deployed backend, e.g. https://codesy-backend.onrender.com
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 /**
  * Sends code to the remote execution API and returns the result.

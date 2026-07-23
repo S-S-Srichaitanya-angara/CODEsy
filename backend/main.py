@@ -56,7 +56,10 @@ def run_code(req: CodeRequest):
 
 if __name__ == "__main__":
     # Entry point for running the server directly (e.g. `python main.py`).
-    # Binds to all interfaces on port 8000; in production prefer a process
-    # manager such as gunicorn with the uvicorn worker class.
+    # Binds to all interfaces. Reads the PORT env var so this works both
+    # locally (defaults to 8000) and on hosts like Render/Railway that
+    # inject their own PORT value at runtime.
+    import os
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
