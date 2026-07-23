@@ -2,7 +2,7 @@
 // Set VITE_API_URL in a .env file (local/Codespaces) or in your host's
 // environment variables (e.g. Vercel Project Settings -> Environment Variables)
 // to point at your deployed backend, e.g. https://codesy-backend.onrender.com
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
 /**
  * Sends code to the remote execution API and returns the result.
